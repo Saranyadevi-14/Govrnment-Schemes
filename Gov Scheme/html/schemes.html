@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schemes Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+.general-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 150px;          
+  background-color: #fff;
+  width: 100%;         
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #f3f3ff;
+  padding: 8px 20px;
+  border-radius: 50px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  width: fit-content;     
+  justify-content: center;
+  margin: 0 auto;   
+  margin-bottom: 30px;       
+}
+.page {
+  font-size: 18px;
+  font-weight: bold;
+  color: #000;
+  cursor: default;
+  padding: 6px 12px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+.page.action {
+  background-color: #87cefa;
+  color: #000;
+}
+.dots {
+  font-size: 20px;
+  font-weight: bold;
+  color: #000;
+  padding: 0 5px;
+}
+@media (max-width: 1024px) {
+  .pagination {
+    gap: 8px;
+    padding: 6px 16px;
+  }
+
+  .page {
+    font-size: 16px;
+    padding: 5px 10px;
+  }
+
+  .dots {
+    font-size: 18px;
+  }
+}
+@media (max-width: 768px) {
+  .pagination {
+    gap: 6px;
+    padding: 6px 14px;
+  }
+
+  .page {
+    font-size: 14px;
+    padding: 4px 8px;
+  }
+
+  .dots {
+    font-size: 16px;
+  }
+}
+@media (max-width: 480px) {
+  .pagination {
+    gap: 5px;
+    padding: 5px 12px;
+  }
+
+  .page {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+
+  .dots {
+    font-size: 14px;
+  }
+}
+
+</style>
+</head>
+<body>
+  <header>
+    <div class="top-head">
+      <div class="top-right">
+        <a href="#" class="lang"><i class="fa-solid fa-globe"></i> English <i class="fa-solid fa-caret-down"></i></a>
+        <a href="#" class="access"><i class="fa-solid fa-universal-access"></i> Accessibility</a>
+        <a href="#" class="contact"><i class="fa-solid fa-comment-dots"></i> Contact Us</a>
+      </div>
+    </div>
+    <div class="top-bar">
+      <div class="top-left">
+        <span class="logo"><i class="fa-solid fa-landmark"></i> Gov Schemes Portal</span>
+        <span class="ministry">Ministry of Citizen Welfare</span>
+      </div>
+      <nav>
+        <div class="nav-left">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="schemes.html" class="change">Schemes</a></li>
+            <li><a href="register.html">Register Application</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="nav-right">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <i class="fa-regular fa-calendar-days"></i>
+        <div class="notification">
+          <i class="fa-solid fa-bell"></i>
+          <span class="badge">3</span>
+        </div>
+       <a href="sign.html"><button class="register-btn">Register</button></a>
+      </div>
+    </div>
+  </header>
+  <section class="schemes-section">
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <input type="text" placeholder="Search for schemes, subsidies, or programs..." class="search-input">
+      <select class="category-select">
+        <option value="">Category</option>
+        <option value="education">Education</option>
+        <option value="housing">Housing</option>
+        <option value="health">Health Care</option>
+      </select>
+      <button class="search-btn">Search</button>
+    </div>
+
+<div class="popular-schemes-grid">
+    <!-- Card 1 -->
+    <div class="scheme-card-box">
+      <a href="scholarship.html"><img src="images/edu1.png" alt="Employment Scheme" class="scheme-image"></a>
+      <div class="scheme-info-box">
+        <div class="scheme-tags-box">
+          <span class="scheme-category employment-tag">Employment</span>
+          <span class="scheme-status active-status">Active</span>
+          <span class="scheme-updated">Last updated: May 17, 2025</span>
+        </div>
+        <h3 class="scheme-title">National Education Scholarship Program</h3>
+        <p class="scheme-description">
+          Financial support students from economically disadvantaged backgrounds to pursue higher education...
+        </p>
+        <p class="scheme-eligibility">
+          <strong>Eligibility:</strong> Students from families with annual income below ₹3,00,000
+        </p>
+        <a href="#" class="scheme-link">View details</a>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="scheme-card-box">
+      <img src="images/fea2.png" alt="Agriculture Scheme" class="scheme-image">
+      <div class="scheme-info-box">
+        <div class="scheme-tags-box">
+          <span class="scheme-category employment-tag">Agriculture</span>
+          <span class="scheme-status active-status">Active</span>
+          <span class="scheme-updated">Last updated: May 17, 2025</span>
+        </div>
+        <h3 class="scheme-title">Affordable Housing Initiative</h3>
+        <p class="scheme-description">
+          Subsidized housing for low and middle-income families to promote affordable and quality living conditions...
+        </p>
+        <p class="scheme-eligibility">
+          <strong>Eligibility:</strong> Families from families with annual income below ₹5,00,000
+        </p>
+        <a href="#" class="scheme-link">View details</a>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="scheme-card-box">
+      <img src="images/edu3.png" alt="Energy Scheme" class="scheme-image">
+      <div class="scheme-info-box">
+        <div class="scheme-tags-box">
+          <span class="scheme-category employment-tag">Energy</span>
+          <span class="scheme-status active-status">Active</span>
+          <span class="scheme-updated">Last updated: May 17, 2025</span>
+        </div>
+        <h3 class="scheme-title">Universal Health Coverage Scheme</h3>
+        <p class="scheme-description">
+          Comprehensive health insurance plan providing coverage for essential medical treatments and preventive...
+        </p>
+        <p class="scheme-eligibility">
+          <strong>Eligibility:</strong> All citizens
+        </p>
+        <a href="#" class="scheme-link">View details</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Second Row -->
+  <div class="popular-schemes-grid">
+    <!-- Card 4 -->
+    <div class="scheme-card-box">
+      <img src="images/pop1.png" alt="Employment Scheme" class="scheme-image">
+      <div class="scheme-info-box">
+        <div class="scheme-tags-box">
+          <span class="scheme-category employment-tag">Employment</span>
+          <span class="scheme-status active-status">Active</span>
+          <span class="scheme-updated">Last updated: May 17, 2025</span>
+        </div>
+        <h3 class="scheme-title">Rural Employment Guarantee Program</h3>
+        <p class="scheme-description">
+          Ensures livelihood security by providing at least 100 days of wage employment in rural areas.
+        </p>
+        <p class="scheme-eligibility">
+          <strong>Eligibility:</strong> Adult members of rural households willing..
+        </p>
+        <a href="#" class="scheme-link">View details</a>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="scheme-card-box">
+      <img src="images/pop2.png" alt="Agriculture Scheme" class="scheme-image">
+      <div class="scheme-info-box">
+        <div class="scheme-tags-box">
+          <span class="scheme-category employment-tag">Agriculture</span>
+          <span class="scheme-status active-status">Active</span>
+          <span class="scheme-updated">Last updated: May 17, 2025</span>
+        </div>
+        <h3 class="scheme-title">Sustainable Agriculture Development Fund</h3>
+        <p class="scheme-description">
+          Financial assistance to farmers for adopting sustainable agricultural practices and technologies.
+        </p>
+        <p class="scheme-eligibility">
+          <strong>Eligibility:</strong> Small and marginal farmers with land holdings..
+        </p>
+        <a href="#" class="scheme-link">View details</a>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="scheme-card-box">
+      <img src="images/pop3.png" alt="Energy Scheme" class="scheme-image">
+      <div class="scheme-info-box">
+        <div class="scheme-tags-box">
+          <span class="scheme-category employment-tag">Energy</span>
+          <span class="scheme-status active-status">Active</span>
+          <span class="scheme-updated">Last updated: May 17, 2025</span>
+        </div>
+        <h3 class="scheme-title">Solar Energy Adoption Program</h3>
+        <p class="scheme-description">
+          Financial support for students from economically disadvantaged backgrounds to pursue higher education..
+        </p>
+        <p class="scheme-eligibility">
+          <strong>Eligibility:</strong> Residential and commercial property owners..
+        </p>
+        <a href="#" class="scheme-link">View details</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <div class="popular-schemes-grid">
+    <!-- Card 4 -->
+    <div class="scheme-card-box">
+      <img src="images/pop4.png" alt="Employment Scheme" class="scheme-image">
+      <div class="scheme-info-box">
+        <div class="scheme-tags-box">
+          <span class="scheme-category employment-tag">Employment</span>
+          <span class="scheme-status active-status">Active</span>
+          <span class="scheme-updated">Last updated: May 17, 2025</span>
+        </div>
+        <h3 class="scheme-title">National Education Scholarship Program</h3>
+        <p class="scheme-description">
+          Financial support for students from economically disadvantaged background to pursue higher education..
+        </p>
+        <p class="scheme-eligibility">
+          <strong>Eligibility:</strong> Students from families with annual income below ₹3,00,000
+        </p>
+        <a href="#" class="scheme-link">View details</a>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="scheme-card-box">
+      <img src="images/pop5.png" alt="Agriculture Scheme" class="scheme-image">
+      <div class="scheme-info-box">
+        <div class="scheme-tags-box">
+          <span class="scheme-category employment-tag">Agriculture</span>
+          <span class="scheme-status active-status">Active</span>
+          <span class="scheme-updated">Last updated: May 17, 2025</span>
+        </div>
+        <h3 class="scheme-title">National Education Scholarship Program</h3>
+        <p class="scheme-description">
+          Financial support for Business from Financially disadvantaged background to pursue development Store...
+        </p>
+        <p class="scheme-eligibility">
+          <strong>Eligibility:</strong> All citizens
+        </p>
+        <a href="#" class="scheme-link">View details</a>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="scheme-card-box">
+      <img src="images/pop6.png" alt="Energy Scheme" class="scheme-image">
+      <div class="scheme-info-box">
+        <div class="scheme-tags-box">
+          <span class="scheme-category employment-tag">Energy</span>
+          <span class="scheme-status active-status">Active</span>
+          <span class="scheme-updated">Last updated: May 17, 2025</span>
+        </div>
+        <h3 class="scheme-title">Rural Employment Guarantee Program</h3>
+        <p class="scheme-description">
+          Ensures livelihood security by providing at least 100 days of wage employment in rural areas.
+        </p>
+        <p class="scheme-eligibility">
+          <strong>Eligibility:</strong> Adult members of rural households willing..
+        </p>
+        <a href="#" class="scheme-link">View details</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="genaral-page">
+<div class="pagination">
+    <span class="page action">1</span>
+    <span class="page">2</span>
+    <span class="page">3</span>
+    <span class="page">4</span>
+    <span class="dots">..</span>
+    <span class="page">10</span>
+  </div>
+</div>
+<footer class="govt-footer">
+  <div class="govt-footer-container">
+    <div class="govt-footer-about">
+      <h3 class="govt-footer-logo">🏛 Gov Schemes Portal</h3>
+      <p class="govt-footer-desc">
+        Your one-stop platform for government welfare schemes and subsidies.
+      </p>
+      <div class="govt-footer-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+    <div class="govt-footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">All Schemes</a></li>
+        <li><a href="#">Eligibility Checker</a></li>
+        <li><a href="#">Application Status</a></li>
+        <li><a href="#">News & Updates</a></li>
+      </ul>
+    </div>
+    <div class="govt-footer-links">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">Help & FAQs</a></li>
+        <li><a href="#">Document Guidelines</a></li>
+        <li><a href="#">Application Process</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div class="govt-footer-contact">
+      <h4>Contact Us</h4>
+      <p><i class="fas fa-map-marker-alt"></i> 123 Government Avenue, Capital City</p>
+      <p><i class="fas fa-phone-alt"></i> 1800-123-4567</p>
+      <p><i class="fas fa-envelope"></i> help@govschemes.gov</p>
+      <p><i class="far fa-clock"></i> Mon-Fri: 9:00 AM - 5:00 PM</p>
+    </div>
+  </div>
+  <div class="govt-footer-bottom">
+    <p>© 2025 Government Schemes Portal. All rights reserved.</p>
+    <p>This is an official government website. All information provided is subject to verification.</p>
+    <div class="govt-footer-bottom-links">
+      <a href="#">Accessibility</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Cookie Policy</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register Application</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+.form-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      max-width: 1500px;
+      margin: 80px auto;
+      margin-bottom: 50px;
+    }
+
+    /* Progress Header */
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin-bottom: 30px;
+    }
+
+    /* Grey line */
+    .step-header::before {
+      content: "";
+      position: absolute;
+      top: 15px;
+      left: 10%;
+      right: 10%;
+      height: 3px;
+      background: #ccc;
+      z-index: 0;
+    }
+
+    /* Blue active line */
+    .step-header::after {
+      content: "";
+      position: absolute;
+      top: 15px;
+      left: 10%;
+      height: 3px;
+      background: #2196f3;
+      z-index: 1;
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    .step {
+      text-align: center;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+
+    .step p {
+      margin-top: 25px;
+      font-size: 15px;
+    }
+
+    .step::before {
+      content: "";
+      width: 20px;
+      height: 20px;
+      background: #ccc;
+      border-radius: 50%;
+      display: block;
+      margin: auto;
+      position: relative;
+      z-index: 3;
+    }
+
+    .step.current::before,
+    .step.completed::before {
+      background: #2196f3;
+    }
+
+    .step.current p {
+      color: #2196f3;
+      font-weight: bold;
+    }
+
+    .form-step {
+      display: none;
+    }
+
+    .form-step.current {
+      display: block;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .form-row input,
+    .form-row select,
+    .form-row textarea {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      margin-top: 15px;
+    }
+
+    .btn-next {
+      background: #2196f3;
+      color: #fff;
+    }
+
+    .btn-prev {
+      background: #777;
+      color: #fff;
+      margin-right: 10px;
+    }
+
+    .btn-next:hover {
+      background: #0b7dda;
+    }
+
+    .btn-prev:hover {
+      background: #555;
+    }
+    .step-header::after {
+      width: var(--progress, 0%);
+    }
+  .popup {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+}
+.popup-content {
+  background: #fff;
+  width: 400px;
+  margin: 15% auto;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+.popup-content h2 {
+  color: #2196f3;
+  margin-bottom: 10px;
+}
+#closePopup {
+  background: #2196f3;
+  color: #fff;
+  margin-top: 20px;
+}
+  </style>
+</head>
+<body>
+<header>
+    <div class="top-head">
+      <div class="top-right">
+        <a href="#" class="lang"><i class="fa-solid fa-globe"></i> English <i class="fa-solid fa-caret-down"></i></a>
+        <a href="#" class="access"><i class="fa-solid fa-universal-access"></i> Accessibility</a>
+        <a href="contact.html" class="contact"><i class="fa-solid fa-comment-dots"></i> Contact Us</a>
+      </div>
+    </div>
+    <div class="top-bar">
+      <div class="top-left">
+        <span class="logo"><i class="fa-solid fa-landmark"></i> Gov Schemes Portal</span>
+        <span class="ministry">Ministry of Citizen Welfare</span>
+      </div>
+      <nav>
+        <div class="nav-left">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="schemes.html">Schemes</a></li>
+            <li><a href="register.html" class="change">Register Application</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="nav-right">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <i class="fa-regular fa-calendar-days"></i>
+        <div class="notification">
+          <i class="fa-solid fa-bell"></i>
+          <span class="badge">3</span>
+        </div>
+       <a href="sign.html"><button class="register-btn">Register</button></a>
+      </div>
+    </div>
+  </header>
+  
+   <div class="form-container">
+    <h2>Registration Form</h2>
+    <p>Create an account to apply for government schemes and subsidies</p>
+
+    <!-- Step Headers -->
+    <div class="step-header" id="progressBar">
+      <div class="step current"><p>1 Personal Details</p></div>
+      <div class="step"><p>2 Identity Verification</p></div>
+      <div class="step"><p>3 Confirmation</p></div>
+    </div>
+
+    <form id="multiStepForm">
+      <!-- Step 1: Personal Details -->
+      <div class="form-step current">
+        <div class="form-row">
+          <input type="text" placeholder="Full Name *" required>
+          <input type="date" placeholder="Date of Birth *" required>
+        </div>
+        <div class="form-row">
+          <select required>
+            <option value="">Select Gender *</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+          <input type="text" placeholder="Mobile Number *" required>
+        </div>
+        <div class="form-row">
+          <input type="email" placeholder="Email Address *" required>
+          <select required>
+            <option value="">Select Category *</option>
+            <option>General</option>
+            <option>OBC</option>
+            <option>SC</option>
+            <option>ST</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <textarea placeholder="Address *" required></textarea>
+        </div>
+        <div class="form-row">
+          <select required>
+            <option value="">Select State *</option>
+            <option>Tamil Nadu</option>
+            <option>Karnataka</option>
+            <option>Kerala</option>
+            <option>Andhra Pradesh</option>
+          </select>
+          <input type="text" placeholder="PIN Code *" required>
+        </div>
+        <button type="button" class="btn btn-next">Next: Identity Verification</button>
+      </div>
+
+      <!-- Step 2: Identity Verification -->
+      <div class="form-step">
+        <div class="form-row">
+            <label>Aadhaar Number :</label>
+          <input type="text" placeholder="Aadhaar Number *" required>
+          <label>PAN Number :</label>
+          <input type="text" placeholder="PAN Number *" required>
+        </div>
+        <div class="form-row">
+            <label>Community Certificate : </label>
+          <input type="file" required>
+        </div>
+        <button type="button" class="btn btn-prev">Previous</button>
+        <button type="button" class="btn btn-next">Next: Confirmation</button>
+      </div>
+
+      <!-- Step 3: Confirmation -->
+      <div class="form-step">
+        <h3>Review Your Details</h3>
+        <p>✔ Please check your entered details before submitting.</p>
+        <p>✔ OTP will be sent to your registered mobile & email.</p>
+        <button type="button" class="btn btn-prev">Previous</button>
+        <button type="submit" class="btn btn-next">Submit</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="successPopup" class="popup">
+  <div class="popup-content">
+    <h2>🎉 Registered Successfully!</h2>
+    <p>Your registration has been submitted.</p>
+    <button id="closePopup">OK</button>
+  </div>
+</div>
+
+
+  <footer class="govt-footer">
+  <div class="govt-footer-container">
+    <div class="govt-footer-about">
+      <h3 class="govt-footer-logo">🏛 Gov Schemes Portal</h3>
+      <p class="govt-footer-desc">
+        Your one-stop platform for government welfare schemes and subsidies.
+      </p>
+      <div class="govt-footer-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+    <div class="govt-footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">All Schemes</a></li>
+        <li><a href="#">Eligibility Checker</a></li>
+        <li><a href="#">Application Status</a></li>
+        <li><a href="#">News & Updates</a></li>
+      </ul>
+    </div>
+    <div class="govt-footer-links">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">Help & FAQs</a></li>
+        <li><a href="#">Document Guidelines</a></li>
+        <li><a href="#">Application Process</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div class="govt-footer-contact">
+      <h4>Contact Us</h4>
+      <p><i class="fas fa-map-marker-alt"></i> 123 Government Avenue, Capital City</p>
+      <p><i class="fas fa-phone-alt"></i> 1800-123-4567</p>
+      <p><i class="fas fa-envelope"></i> help@govschemes.gov</p>
+      <p><i class="far fa-clock"></i> Mon-Fri: 9:00 AM - 5:00 PM</p>
+    </div>
+  </div>
+  <div class="govt-footer-bottom">
+    <p>© 2025 Government Schemes Portal. All rights reserved.</p>
+    <p>This is an official government website. All information provided is subject to verification.</p>
+    <div class="govt-footer-bottom-links">
+      <a href="#">Accessibility</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Cookie Policy</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const steps = document.querySelectorAll(".form-step");
+const stepHeader = document.querySelectorAll(".step");
+const nextBtns = document.querySelectorAll(".btn-next");
+const prevBtns = document.querySelectorAll(".btn-prev");
+let formStepIndex = 0;
+
+function updateProgressLine() {
+  const activeIndex = formStepIndex;
+  const totalSteps = stepHeader.length - 1;
+  const percent = (activeIndex / totalSteps) * 80;
+  document.querySelector(".step-header").style.setProperty("--progress", percent + "%");
+}
+
+nextBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    steps[formStepIndex].classList.remove("current");
+    stepHeader[formStepIndex].classList.remove("current");
+    stepHeader[formStepIndex].classList.add("completed");
+    formStepIndex++;
+    steps[formStepIndex].classList.add("current");
+    stepHeader[formStepIndex].classList.add("current");
+    updateProgressLine();
+  });
+});
+
+prevBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    steps[formStepIndex].classList.remove("current");
+    stepHeader[formStepIndex].classList.remove("current");
+    formStepIndex--;
+    steps[formStepIndex].classList.add("current");
+    stepHeader[formStepIndex].classList.add("current");
+    updateProgressLine();
+  });
+});
+
+document.getElementById("multiStepForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  document.getElementById("successPopup").style.display = "block";
+});
+
+document.getElementById("closePopup").addEventListener("click", function(){
+  document.getElementById("successPopup").style.display = "none";
+});
+updateProgressLine();
+</script>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

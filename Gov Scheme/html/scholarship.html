@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scholarship Program</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    .scholarship-container {
+      max-width: 1500px;
+      margin: 40px auto;
+      padding: 20px;
+      font-family: "Poppins", sans-serif;
+      margin-bottom: 20px;
+    }
+    .header-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .header-section h1 {
+      font-size: 28px;
+      color: #2196f3;
+      font-weight: 600;
+    }
+
+    .status-badge {
+      background-color: #a5f3ad;
+      color: #0f5132;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* Main Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr 1fr;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    /* LEFT COLUMN */
+    .gallery-left {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .gallery-left-top img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .gallery-left-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .gallery-left-bottom img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    /* CENTER IMAGE / SLIDER */
+    .gallery-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+    }
+
+    .main-img {
+      width: 100%;
+      height: 500px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+    /* RIGHT COLUMN */
+    .gallery-right {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .gallery-right-top img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .gallery-right-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .gallery-right-bottom img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+@media (max-width: 1024px) {
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .main-img {
+    height: 400px;
+  }
+
+  .gallery-left-bottom img,
+  .gallery-right-bottom img {
+    height: 220px;
+  }
+
+  .gallery-left-top img,
+  .gallery-right-top img {
+    height: 160px;
+  }
+
+  .header-section h1 {
+    font-size: 24px;
+  }
+}
+@media (max-width: 768px) {
+  .gallery {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .gallery-left,
+  .gallery-right {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .gallery-left-bottom,
+  .gallery-right-bottom {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .main-img {
+    height: 300px;
+  }
+
+  .gallery-left-top img,
+  .gallery-right-top img {
+    height: 180px;
+  }
+
+  .gallery-left-bottom img,
+  .gallery-right-bottom img {
+    height: 200px;
+  }
+
+  .header-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .header-section h1 {
+    font-size: 22px;
+  }
+
+  .status-badge {
+    font-size: 13px;
+    padding: 5px 12px;
+  }
+}
+@media (max-width: 480px) {
+  .gallery {
+    gap: 12px;
+  }
+
+  .main-img {
+    height: 220px;
+  }
+
+  .gallery-left-top img,
+  .gallery-right-top img {
+    height: 150px;
+  }
+
+  .gallery-left-bottom img,
+  .gallery-right-bottom img {
+    height: 170px;
+  }
+
+  .header-section h1 {
+    font-size: 20px;
+  }
+}
+
+.description {
+  margin-top: 45px;
+}
+
+.description h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #000;
+}
+
+.description p {
+  font-size: 22px;
+  color: #333;
+  max-width: 1500px;
+  text-align: justify;
+  margin-bottom: 50px;
+}
+@media screen and (max-width: 600px) {
+  .description {
+    margin-top: 25px;
+    padding: 0 15px;
+  }
+
+  .description h2 {
+    font-size: 20px;
+    text-align: center;
+  }
+
+  .description p {
+    font-size: 14px;
+    text-align: justify;
+    margin-bottom: 30px;
+    max-width: 100%;
+  }
+}
+@media screen and (min-width: 601px) and (max-width: 900px) {
+  .description {
+    margin-top: 30px;
+    padding: 0 25px;
+  }
+
+  .description h2 {
+    font-size: 24px;
+    text-align: center;
+  }
+
+  .description p {
+    font-size: 16px;
+    text-align: justify;
+    margin-bottom: 40px;
+    max-width: 100%;
+  }
+}
+@media screen and (min-width: 901px) and (max-width: 1200px) {
+  .description {
+    margin-top: 40px;
+    padding: 0 30px;
+  }
+
+  .description h2 {
+    font-size: 26px;
+  }
+
+  .description p {
+    font-size: 18px;
+    margin-bottom: 45px;
+    max-width: 95%;
+  }
+}
+.pera-section {
+  background-color: #eaeaea;
+  padding: 30px 20px;
+  display: flex;
+  justify-content: center;
+}
+.pera-container {
+  display: flex;
+  gap: 25px;
+  max-width: 1500px;
+  width: 100%;
+  align-items: center;
+}
+.pera-image {
+  position: relative;
+  flex: 1;
+  max-width: 450px;
+}
+.pera-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+  display: block;
+}
+.apply-btn {
+  position: absolute;
+  bottom: -20px;
+  right: 15px;
+  background-color: #2b6ef3;
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.apply-btn:hover {
+  background-color: #1e50c1;
+}
+.pera-content {
+  flex: 2;
+}
+
+.pera-content h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #000;
+}
+
+.pera-content p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #222;
+  text-align: justify;
+}
+@media (max-width: 1024px) {
+  .pera-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .pera-image {
+    max-width: 600px;
+    margin-bottom: 20px;
+  }
+
+  .apply-btn {
+    bottom: -15px;
+    right: 50%;
+    transform: translateX(50%);
+  }
+
+  .pera-content {
+    max-width: 95%;
+  }
+
+  .pera-content h2 {
+    font-size: 22px;
+  }
+
+  .pera-content p {
+    font-size: 15px;
+  }
+}
+@media (max-width: 768px) {
+  .pera-section {
+    padding: 20px 10px;
+  }
+
+  .pera-container {
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .pera-image {
+    max-width: 100%;
+  }
+
+  .pera-image img {
+    width: 100%;
+    height: auto;
+  }
+
+  .apply-btn {
+    position: relative;
+    bottom: 20px;
+    right: 10px;
+    transform: none;
+    margin-top: 12px;
+  }
+
+  .pera-content h2 {
+    font-size: 20px;
+  }
+
+  .pera-content p {
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+  }
+}
+@media (max-width: 480px) {
+  .pera-content h2 {
+    font-size: 18px;
+  }
+
+  .pera-content p {
+    font-size: 13px;
+  }
+
+  .apply-btn {
+    padding: 8px 18px;
+    font-size: 14px;
+  }
+}
+
+
+  
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-head">
+      <div class="top-right">
+        <a href="#" class="lang"><i class="fa-solid fa-globe"></i> English <i class="fa-solid fa-caret-down"></i></a>
+        <a href="#" class="access"><i class="fa-solid fa-universal-access"></i> Accessibility</a>
+        <a href="contact.html" class="contact"><i class="fa-solid fa-comment-dots"></i> Contact Us</a>
+      </div>
+    </div>
+    <div class="top-bar">
+      <div class="top-left">
+        <span class="logo"><i class="fa-solid fa-landmark"></i> Gov Schemes Portal</span>
+        <span class="ministry">Ministry of Citizen Welfare</span>
+      </div>
+      <nav>
+        <div class="nav-left">
+          <ul>
+            <li><a href="index.html" class="change">Home</a></li>
+            <li><a href="schemes.html">Schemes</a></li>
+            <li><a href="register.html">Register Application</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="nav-right">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <i class="fa-regular fa-calendar-days"></i>
+        <div class="notification">
+          <i class="fa-solid fa-bell"></i>
+          <span class="badge">3</span>
+        </div>
+       <a href="sign.html"><button class="register-btn">Register</button></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="scholarship-container">
+    <!-- Header Section -->
+    <div class="header-section">
+      <h1>National Education Scholarship Program</h1>
+      <span class="status-badge">Active</span>
+    </div>
+
+    <!-- Image Gallery -->
+    <div class="gallery">
+      <!-- Left Column -->
+      <div class="gallery-left">
+        <div class="gallery-left-top">
+          <img src="images/active1.jpg" alt="Student" />
+        </div>
+        <div class="gallery-left-bottom">
+          <img src="images/active2.jpg" alt="Student" />
+          <img src="images/active3.jpg" alt="Student" />
+        </div>
+      </div>
+      <div class="gallery-center">
+        <div class="video-container">
+          <img src="images/active4.jpg" alt="Main Class" class="main-img" />
+        </div>
+      </div>
+      <div class="gallery-right">
+        <div class="gallery-right-top">
+          <img src="images/active7.jpg" alt="Student" />
+        </div>
+        <div class="gallery-right-bottom">
+          <img src="images/active6.jpg" alt="Student" />
+          <img src="images/active5.jpg" alt="Student" />
+        </div>
+      </div>
+    </div>
+    <div class="description">
+      <h2>Government Schemes and Subsidies</h2>
+      <p>
+        I apologize for any confusion earlier. The Private Education and Research Association (PERA)
+        is a federation of private universities in Maharashtra, India. PERA offers a variety of
+        scholarships to support students pursuing higher education in various disciplines.
+        Here's a detailed overview of the key scholarships available under PERA.
+      </p>
+    </div>
+  </div>
+
+  <section class="pera-section">
+    <div class="pera-container">
+      <!-- Image -->
+      <div class="pera-image">
+        <img src="images/apply.png" alt="Scholarship" />
+        <a href="register.html"><button class="apply-btn">Apply</button></a>
+      </div>
+
+      <!-- Content -->
+      <div class="pera-content">
+        <h2>PERA National Scholarship Program</h2>
+        <p>
+          The Preeminent Education and Research Association (PERA) is a federation of
+          self-financed universities and institutions in Maharashtra, India. It was established
+          to promote quality higher education, innovation, and research across various academic
+          disciplines. PERA supports students through a range of scholarship programs aimed at
+          encouraging academic excellence and providing financial assistance to deserving candidates.
+          These scholarships cover students from science, commerce, and arts backgrounds, helping them
+          pursue their educational goals without financial barriers, <b>Enquires Contact Now</b>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="govt-footer">
+  <div class="govt-footer-container">
+    <div class="govt-footer-about">
+      <h3 class="govt-footer-logo">🏛 Gov Schemes Portal</h3>
+      <p class="govt-footer-desc">
+        Your one-stop platform for government welfare schemes and subsidies.
+      </p>
+      <div class="govt-footer-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+    <div class="govt-footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">All Schemes</a></li>
+        <li><a href="#">Eligibility Checker</a></li>
+        <li><a href="#">Application Status</a></li>
+        <li><a href="#">News & Updates</a></li>
+      </ul>
+    </div>
+    <div class="govt-footer-links">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">Help & FAQs</a></li>
+        <li><a href="#">Document Guidelines</a></li>
+        <li><a href="#">Application Process</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div class="govt-footer-contact">
+      <h4>Contact Us</h4>
+      <p><i class="fas fa-map-marker-alt"></i> 123 Government Avenue, Capital City</p>
+      <p><i class="fas fa-phone-alt"></i> 1800-123-4567</p>
+      <p><i class="fas fa-envelope"></i> help@govschemes.gov</p>
+      <p><i class="far fa-clock"></i> Mon-Fri: 9:00 AM - 5:00 PM</p>
+    </div>
+  </div>
+  <div class="govt-footer-bottom">
+    <p>© 2025 Government Schemes Portal. All rights reserved.</p>
+    <p>This is an official government website. All information provided is subject to verification.</p>
+    <div class="govt-footer-bottom-links">
+      <a href="#">Accessibility</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Cookie Policy</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+     .container {
+      display: flex;
+      width: 1000px;
+      max-width: 100%;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      margin: 50px auto;
+    }
+    .image-section {
+      flex: 1;
+    }
+
+    .image-section img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .form-section {
+      flex: 1;
+      padding: 50px 40px;
+    }
+
+    .form-section h2 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .form-section p {
+      margin-bottom: 25px;
+      color: #555;
+    }
+
+    .form-section p a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    .form-section label {
+      font-size: 14px;
+      font-weight: 500;
+      display: block;
+      margin-bottom: 6px;
+      color: #333;
+    }
+
+    .form-section input {
+      width: 100%;
+      padding: 12px 15px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      font-size: 15px;
+    }
+
+    .form-section input:focus {
+      border-color: #007bff;
+    }
+
+    .remember-forgot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: -10px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .remember-forgot a {
+      text-decoration: none;
+      color: #007bff;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 50px;
+      background: #2196f3;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-login:hover {
+      background: #0b7dda;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 25px 0;
+      color: #777;
+    }
+
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #ddd;
+    }
+
+    .divider span {
+      margin: 0 10px;
+    }
+
+    .social-btn {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 50px;
+      background: #fff;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: 0.3s;
+    }
+
+    .social-btn:hover {
+      background: #f7f7f7;
+    }
+
+    .social-btn img {
+      width: 20px;
+      height: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .image-section {
+        display: none;
+      }
+      .form-section {
+        padding: 40px 25px;
+      }
+    }
+</style>
+</head>
+<body>
+     <header>
+    <div class="top-head">
+      <div class="top-right">
+        <a href="#" class="lang"><i class="fa-solid fa-globe"></i> English <i class="fa-solid fa-caret-down"></i></a>
+        <a href="#" class="access"><i class="fa-solid fa-universal-access"></i> Accessibility</a>
+        <a href="contact.html" class="contact"><i class="fa-solid fa-comment-dots"></i> Contact Us</a>
+      </div>
+    </div>
+    <div class="top-bar">
+      <div class="top-left">
+        <span class="logo"><i class="fa-solid fa-landmark"></i> Gov Schemes Portal</span>
+        <span class="ministry">Ministry of Citizen Welfare</span>
+      </div>
+      <nav>
+        <div class="nav-left">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="schemes.html">Schemes</a></li>
+            <li><a href="register.html" class="change">Register Application</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="nav-right">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <i class="fa-regular fa-calendar-days"></i>
+        <div class="notification">
+          <i class="fa-solid fa-bell"></i>
+          <span class="badge">3</span>
+        </div>
+       <a href="sign.html"><button class="register-btn">Register</button></a>
+      </div>
+    </div>
+  </header>
+   <div class="container">
+    <!-- Left side image -->
+    <div class="image-section">
+      <img src="images/sign1.jpg" alt="Login Image">
+    </div>
+
+    <!-- Right side form -->
+    <div class="form-section">
+      <h2>Login</h2>
+      <p>Don’t have an account? <a href="#">Sign up</a></p>
+
+      <form>
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+
+        <label for="password">Your password</label>
+        <input type="password" id="password" placeholder="Enter your password" required>
+
+        <div class="remember-forgot">
+          <label><input type="checkbox"> Remember me</label>
+          <a href="#">Forget your password</a>
+        </div>
+
+        <a href="index.html" style="text-decoration: none;"><button type="submit" class="btn-login">Login</button></a>
+
+        <div class="divider"><span>OR</span></div>
+
+        <button type="button" class="social-btn">
+          <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"> Continue with Facebook
+        </button>
+        <button type="button" class="social-btn">
+          <img src="https://cdn-icons-png.flaticon.com/512/300/300221.png" alt="Google"> Continue with Google
+        </button>
+         <button type="button" class="social-btn">
+          <img src="images/apple.png" alt="Google"> Continue with Apple
+        </button>
+      </form>
+    </div>
+  </div>
+<footer class="govt-footer">
+  <div class="govt-footer-container">
+    <div class="govt-footer-about">
+      <h3 class="govt-footer-logo">🏛 Gov Schemes Portal</h3>
+      <p class="govt-footer-desc">
+        Your one-stop platform for government welfare schemes and subsidies.
+      </p>
+      <div class="govt-footer-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+    <div class="govt-footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">All Schemes</a></li>
+        <li><a href="#">Eligibility Checker</a></li>
+        <li><a href="#">Application Status</a></li>
+        <li><a href="#">News & Updates</a></li>
+      </ul>
+    </div>
+    <div class="govt-footer-links">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">Help & FAQs</a></li>
+        <li><a href="#">Document Guidelines</a></li>
+        <li><a href="#">Application Process</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div class="govt-footer-contact">
+      <h4>Contact Us</h4>
+      <p><i class="fas fa-map-marker-alt"></i> 123 Government Avenue, Capital City</p>
+      <p><i class="fas fa-phone-alt"></i> 1800-123-4567</p>
+      <p><i class="fas fa-envelope"></i> help@govschemes.gov</p>
+      <p><i class="far fa-clock"></i> Mon-Fri: 9:00 AM - 5:00 PM</p>
+    </div>
+  </div>
+  <div class="govt-footer-bottom">
+    <p>© 2025 Government Schemes Portal. All rights reserved.</p>
+    <p>This is an official government website. All information provided is subject to verification.</p>
+    <div class="govt-footer-bottom-links">
+      <a href="#">Accessibility</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Cookie Policy</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
